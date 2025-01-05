@@ -1,0 +1,29 @@
+.header {
+    @apply text-4xl w-full text-center mb-2;
+}
+
+.form {
+    @apply w-full h-full justify-between flex flex-col gap-10;
+    &-els {
+        @apply flex flex-col gap-2;
+    }
+    &-el {
+        @apply flex flex-col gap-1;
+    }
+    &-label {
+        @apply text-2xl ml-5;
+    }
+    &-input {
+        @apply w-full p-2 h-12 rounded-md bg-stone-900 font-light text-lg;
+    }
+}
+
+.submit {
+    @apply w-full h-12 bg-white text-stone-900 text-3xl font-bold rounded-lg duration-200;
+    &:hover {
+        @apply scale-95 bg-stone-900 text-white;
+    }
+    &:disabled {
+        @apply bg-red-700 text-white;
+    }
+}

@@ -1,0 +1,64 @@
+.bg {
+    @apply w-screen h-screen bg-stone-900 flex flex-col items-center justify-center;
+}
+
+.content {
+    height: calc(100% - 80px);
+    @apply w-4/5 rounded-2xl flex flex-col justify-between;
+}
+
+.list {
+    height: calc(100% - 100px);
+    @apply w-full flex flex-col gap-4 overflow-y-auto;
+}
+
+.el {
+    @apply w-full min-h-20 h-20 rounded-xl flex bg-gray-800 items-center justify-between px-10 relative;
+}
+
+.site {
+    width: calc(50% - 30px);
+    @apply font-bold text-4xl duration-200 text-nowrap text-ellipsis overflow-hidden;
+    &:hover {
+        @apply text-stone-900;
+    }
+}
+
+.password {
+    width: calc(50% - 30px);
+    @apply font-regular text-2xl text-right duration-200;
+    &:hover {
+        @apply text-stone-900;
+    }
+}
+
+.del {
+    @apply absolute -translate-x-1/2 left-1/2 size-10;
+}
+
+.line {
+    @apply w-1 h-full bg-stone-900;
+}
+
+.new {
+    width: calc(100% - 15px);
+    @apply min-h-20 h-20 rounded-xl flex bg-gray-800 items-center px-10 relative;
+}
+
+.inputSite {
+    @apply w-1/2 font-bold text-4xl;
+    &::placeholder {
+        @apply w-1/2 font-bold text-4xl;
+    }
+}
+
+.inputPassword {
+    @apply w-1/2 font-regular text-2xl text-right;
+    &::placeholder {
+        @apply w-1/2 font-regular text-2xl text-right;
+    }
+}
+
+.no {
+    @apply w-full text-6xl font-bold text-center;
+}
