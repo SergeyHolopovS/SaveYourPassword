@@ -3,10 +3,12 @@ import { Sign } from './sign';
 import { SignIn } from './sign/in';
 import { SignUp } from './sign/up';
 import { List } from './list';
+import { Error } from './error';
 
 export const router = createBrowserRouter([
 	{
 		path: '/',
+		errorElement: <Error />,
 		element: (
 			<>
 				<Link to={'/sign/in'}>Sing In</Link>

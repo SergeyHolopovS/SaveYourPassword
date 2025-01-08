@@ -1,13 +1,18 @@
 import styles from './list.module.scss';
-import { Delete, Add } from '@icon-park/react';
+import { Delete, Add, Copy } from '@icon-park/react';
 import { getPasswords } from './getPasswords';
 import { useQuery } from 'react-query';
+import { toast } from 'react-toastify';
 
 export const List = () => {
 	const pswrds = useQuery({
 		queryKey: ['passwords'],
 		queryFn: getPasswords,
 	});
+	const copySmth = async (text: string) => {
+		await navigator.clipboard.writeText(text);
+		toast.success('Текст скопирован');
+	};
 	return (
 		<div className={styles.bg}>
 			<div className={styles.content}>
@@ -15,9 +20,27 @@ export const List = () => {
 					{pswrds.data !== undefined && pswrds.data.length !== 0 ? (
 						pswrds.data.map(el => (
 							<div className={styles.el} key={el.id}>
-								<h1 className={styles.site}>{el.site}</h1>
+								<h1 className={styles.site}>
+									<p className={styles.siteText}>{el.site}</p>
+									<Copy
+										strokeWidth={2}
+										color="white"
+										size={40}
+										className={styles.copySite}
+										onClick={() => copySmth(el.site)}
+									/>
+								</h1>
 								<div className={styles.line} />
-								<p className={styles.password}>{el.password}</p>
+								<p className={styles.password}>
+									{el.password}
+									<Copy
+										strokeWidth={2}
+										color="white"
+										size={40}
+										className={styles.copyPassword}
+										onClick={() => copySmth(el.password)}
+									/>
+								</p>
 								<button className={styles.del}>
 									<Delete strokeWidth={2} size={40} color="white" />
 								</button>
