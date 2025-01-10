@@ -1,7 +1,7 @@
 services:
   servicedb:
     image: postgres:14.7-alpine
-    container_name: servicedb
+    container_name: database
     environment:
       POSTGRES_USER: username
       POSTGRES_PASSWORD: password
@@ -12,7 +12,7 @@ services:
       - db-data:/var/lib/postgresql/data
     restart: unless-stopped
   client-backend:
-    image: client:0.0.1
+    image: backend:0.0.1
     build:
       context: api/
       dockerfile: Dockerfile
@@ -26,6 +26,15 @@ services:
     restart: on-failure
     volumes:
        - backend-volume:/var/lib/backend/data
+  client-frontend:
+    image: frontend:0.0.1
+    build: 
+      context: frontend/
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+    volumes:
+      - ./build:/usr/share/nginx/html
   # nginx:
   #   image: nginx:0.0.1
   #   build: 

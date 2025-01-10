@@ -1,14 +1,20 @@
 import { Delete, Add, Copy } from '@icon-park/react';
 import { useQuery } from 'react-query';
+import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 
 import { getPasswords } from './getPasswords';
 import styles from './list.module.scss';
 
 export const List = () => {
+	const nav = useNavigate();
 	const pswrds = useQuery({
 		queryKey: ['passwords'],
 		queryFn: getPasswords,
+		onError: () => {
+			localStorage.removeItem('jwt');
+			nav('/sign/in');
+		},
 	});
 	const copySmth = async (text: string) => {
 		await navigator.clipboard.writeText(text);

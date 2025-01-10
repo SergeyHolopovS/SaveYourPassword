@@ -1,7 +1,8 @@
+import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import type { SubmitErrorHandler, SubmitHandler } from 'react-hook-form';
 import { useMutation } from 'react-query';
-import { redirect } from 'react-router-dom';
+import { redirect, useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 
 import { registerFn } from './register';
@@ -14,6 +15,7 @@ interface ISingUp {
 }
 
 export const SignUp = () => {
+	const nav = useNavigate();
 	const { register, handleSubmit } = useForm<ISingUp>();
 	const mutation = useMutation({
 		mutationFn: ({
@@ -43,6 +45,9 @@ export const SignUp = () => {
 		toast.error(err.password?.message);
 		toast.error(err.confirmPassword?.message);
 	};
+	useEffect(() => {
+		if (localStorage.getItem('jwt') !== null) nav('/list');
+	}, []);
 	return (
 		<>
 			<form className={styles.form} onSubmit={handleSubmit(onSubmit, onError)}>

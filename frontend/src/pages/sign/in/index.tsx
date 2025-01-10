@@ -1,8 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import type { SubmitErrorHandler, SubmitHandler } from 'react-hook-form';
 import { useMutation } from 'react-query';
-import { redirect } from 'react-router-dom';
+import { redirect, useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 
 import { loginFn } from './login';
@@ -14,15 +14,9 @@ interface ISingIn {
 }
 
 export const SignIn = () => {
-	let a = 0;
-	let i = 8;
-	while (i <= 40) {
-		a += 62 ** i;
-		i++;
-	}
-	console.log((a * 15) / 60 / 24 / 365);
 	const { register, handleSubmit } = useForm<ISingIn>();
 	const [cd, setCD] = useState<number>(0);
+	const nav = useNavigate();
 	const mutation = useMutation({
 		mutationFn: ({
 			username,
@@ -56,6 +50,9 @@ export const SignIn = () => {
 			if (t == 0) clearInterval(interval);
 		}, 1000);
 	};
+	useEffect(() => {
+		if (localStorage.getItem('jwt') !== null) nav('/list');
+	}, []);
 	return (
 		<>
 			<form className={styles.form} onSubmit={handleSubmit(onSubmit, onError)}>
