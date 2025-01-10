@@ -1,7 +1,12 @@
-import { toast } from 'react-toastify';
-import styles from './signin.module.scss';
-import { SubmitErrorHandler, SubmitHandler, useForm } from 'react-hook-form';
 import { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import type { SubmitErrorHandler, SubmitHandler } from 'react-hook-form';
+import { useMutation } from 'react-query';
+import { redirect } from 'react-router-dom';
+import { toast } from 'react-toastify';
+
+import { loginFn } from './login';
+import styles from './signin.module.scss';
 
 interface ISingIn {
 	username: string;
@@ -9,23 +14,41 @@ interface ISingIn {
 }
 
 export const SignIn = () => {
-	let a = 0
-	let i = 8
-	while(i <= 40) {
-		a += 62**i
-		i++
+	let a = 0;
+	let i = 8;
+	while (i <= 40) {
+		a += 62 ** i;
+		i++;
 	}
-	console.log(a*15/60/24/365)
+	console.log((a * 15) / 60 / 24 / 365);
 	const { register, handleSubmit } = useForm<ISingIn>();
 	const [cd, setCD] = useState<number>(0);
-	const onSubmit: SubmitHandler<ISingIn> = data => {
-		toast.success('Success');
+	const mutation = useMutation({
+		mutationFn: ({
+			username,
+			password,
+		}: {
+			username: string;
+			password: string;
+		}) => loginFn({ username, password }),
+		mutationKey: 'login',
+	});
+	const onSubmit: SubmitHandler<ISingIn> = async formData => {
+		const { data, status } = await mutation.mutateAsync({
+			username: formData.username,
+			password: formData.password,
+		});
+		if (status === 200 && data !== undefined) {
+			toast.success('Success');
+			localStorage.setItem('jwt', data);
+			redirect('/list');
+		} else toast.error('Ошибка сервера');
 	};
 	const onError: SubmitErrorHandler<ISingIn> = async err => {
 		toast.error(err.root?.message);
 		toast.error(err.username?.message);
 		toast.error(err.password?.message);
-        if(err.password || err.root || err.username) return
+		if (err.password || err.root || err.username) return;
 		let t = 16;
 		const interval = setInterval(() => {
 			setCD(t - 1);

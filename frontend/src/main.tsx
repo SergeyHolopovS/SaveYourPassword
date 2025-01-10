@@ -1,13 +1,16 @@
+import axios from 'axios';
 import { createRoot } from 'react-dom/client';
-
 import './styles.css';
 import 'react-toastify/ReactToastify.min.css';
-import { RouterProvider } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from 'react-query';
-import { router } from './pages/routes';
+import { RouterProvider } from 'react-router-dom';
 import { ToastContainer } from 'react-toastify';
 
+import { router } from './pages/routes';
+
 const client = new QueryClient();
+
+axios.defaults.baseURL = 'http://localhost:8080/api/';
 
 createRoot(document.getElementById('root')!).render(
 	<QueryClientProvider client={client}>

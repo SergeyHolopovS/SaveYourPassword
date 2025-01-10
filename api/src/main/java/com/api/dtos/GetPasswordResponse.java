@@ -7,7 +7,6 @@ import lombok.Data;
 @Data
 public class GetPasswordResponse {
     private Long id;
-    private Long user_id;
     private String site;
     private String password;
 }

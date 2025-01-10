@@ -1,8 +1,9 @@
-import styles from './list.module.scss';
 import { Delete, Add, Copy } from '@icon-park/react';
-import { getPasswords } from './getPasswords';
 import { useQuery } from 'react-query';
 import { toast } from 'react-toastify';
+
+import { getPasswords } from './getPasswords';
+import styles from './list.module.scss';
 
 export const List = () => {
 	const pswrds = useQuery({

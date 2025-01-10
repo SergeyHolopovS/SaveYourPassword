@@ -1,6 +1,11 @@
+import { useForm } from 'react-hook-form';
+import type { SubmitErrorHandler, SubmitHandler } from 'react-hook-form';
+import { useMutation } from 'react-query';
+import { redirect } from 'react-router-dom';
 import { toast } from 'react-toastify';
+
+import { registerFn } from './register';
 import styles from './signup.module.scss';
-import { SubmitErrorHandler, SubmitHandler, useForm } from 'react-hook-form';
 
 interface ISingUp {
 	username: string;
@@ -9,9 +14,28 @@ interface ISingUp {
 }
 
 export const SignUp = () => {
-	const { register, handleSubmit, getValues } = useForm<ISingUp>();
-	const onSubmit: SubmitHandler<ISingUp> = data => {
-		toast.success('Success');
+	const { register, handleSubmit } = useForm<ISingUp>();
+	const mutation = useMutation({
+		mutationFn: ({
+			username,
+			password,
+		}: {
+			username: string;
+			password: string;
+		}) => registerFn({ username, password }),
+		mutationKey: 'register',
+	});
+	const onSubmit: SubmitHandler<ISingUp> = async data => {
+		const res = (
+			await mutation.mutateAsync({
+				username: data.username,
+				password: data.password,
+			})
+		).status;
+		if (res === 200) {
+			toast.success('Success');
+			redirect('/sign/in');
+		} else toast.error('Ошибка сервера');
 	};
 	const onError: SubmitErrorHandler<ISingUp> = err => {
 		toast.error(err.root?.message);
